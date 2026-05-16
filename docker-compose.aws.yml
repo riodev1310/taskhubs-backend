@@ -1,0 +1,20 @@
+services:
+  backend:
+    build:
+      context: .
+    container_name: taskhub-backend
+    env_file:
+      - ./.env.backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - /mnt/efs/uploads:/mnt/efs/uploads
+      - /mnt/efs/reports:/mnt/efs/reports
+      - /mnt/efs/processing:/mnt/efs/processing
+      - /mnt/data-store/logs:/mnt/data-store/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8000/health || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5

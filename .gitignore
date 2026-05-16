@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+!.env.aws.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+data/
+.DS_Store
