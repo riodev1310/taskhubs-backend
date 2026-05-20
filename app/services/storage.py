@@ -51,13 +51,14 @@ def build_report_key(project_id: int, filename: str) -> str:
 def save_upload(file: UploadFile, key: str) -> StoredObject:
     file.file.seek(0)
     if _should_use_s3():
+        size = _stream_size(file.file)
+        file.file.seek(0)
         _s3_client().upload_fileobj(
             file.file,
             settings.s3_bucket,
             key,
             ExtraArgs={"ContentType": file.content_type or "application/octet-stream"},
         )
-        size = _stream_size(file.file)
         return StoredObject("s3", key, settings.s3_bucket, size, file.content_type)
 
     target = Path(settings.upload_dir) / key
